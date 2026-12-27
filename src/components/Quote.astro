@@ -4,14 +4,16 @@ import { quote } from '../data/profile';
 
 {quote && (
   <div class="band">
-    <blockquote class="container">“{quote}”</blockquote>
+    <blockquote class="container" data-reveal data-motion="fade">“{quote}”</blockquote>
   </div>
 )}
 
 <style>
   .band {
     padding-block: var(--space-8);
-    background: var(--ink);
+    background: var(--brown);
+    /* Garis atas. Di mode terang warnanya menyatu dengan latarnya. */
+    box-shadow: inset 0 2px 0 var(--ink);
     color: var(--pink);
     text-align: center;
   }

@@ -18,7 +18,11 @@ const run = Array.from({ length: 4 }, () => marquee).flat();
 <style>
   .marquee {
     overflow: hidden;
-    background: var(--ink);
+    background: var(--brown);
+    /* Garis tepi. Di mode terang warnanya menyatu dengan pita. */
+    box-shadow:
+      inset 0 2px 0 var(--ink),
+      inset 0 -2px 0 var(--ink);
     color: var(--cream);
   }
 

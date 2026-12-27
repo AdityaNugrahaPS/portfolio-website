@@ -8,20 +8,21 @@ import Section from './Section.astro';
   <div class="groups">
     {experienceGroups.map((group) => (
       <div>
-        <h3 class="group-label">{group.label}</h3>
+        <h3 class="group-label" data-reveal data-motion="stamp">{group.label}</h3>
         <ol class="timeline">
           {group.items.map((item, index) => (
-            <li class="item">
-              <span class="marker" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <article class="card entry">
+            <li class="item" data-reveal>
+              {index < group.items.length - 1 && <span class="line" aria-hidden="true" data-motion="draw" />}
+              <span class="marker" aria-hidden="true" data-motion="stamp">{String(index + 1).padStart(2, '0')}</span>
+              <article class="card entry" data-motion="stick">
                 <header>
                   <h4>{item.title}</h4>
                   <p class="org">{item.org}</p>
                   <p class="period">{item.period}</p>
                 </header>
                 <ul class="points">
-                  {item.highlights.map((point) => (
-                    <li>
+                  {item.highlights.map((point, order) => (
+                    <li style={`--i: ${order}`}>
                       {/* Dibungkus <span> agar teks dan sorotan tetap satu kolom grid. */}
                       <span>
                         <Highlight text={point} />
@@ -51,7 +52,7 @@ import Section from './Section.astro';
     border: var(--line);
     border-radius: var(--radius);
     background: var(--ink);
-    color: var(--cream);
+    color: var(--page);
     font-size: 0.8125rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -69,6 +70,10 @@ import Section from './Section.astro';
     gap: var(--space-3);
   }
 
+  .line {
+    display: none;
+  }
+
   .marker {
     display: grid;
     place-items: center;
@@ -76,7 +81,7 @@ import Section from './Section.astro';
     height: 2.75rem;
     border: var(--line);
     border-radius: var(--radius);
-    background: var(--cream);
+    background: var(--page);
     font-family: var(--font-display);
     font-size: 1.25rem;
   }
@@ -131,14 +136,19 @@ import Section from './Section.astro';
     }
 
     /* Garis penghubung antar nomor. */
-    .item:not(:last-child)::before {
-      content: '';
+    .line {
+      --from: 1, 0;
+      /* Tumbuh dari nomor yang baru dicap. */
+      --after: 250ms;
+
+      display: block;
       position: absolute;
       top: 2.75rem;
       bottom: calc(-1 * var(--space-6));
       left: calc(1.375rem - 1px);
       width: 2px;
       background: var(--ink);
+      transform-origin: top;
     }
 
     .entry {

@@ -4,8 +4,8 @@ import Section from './Section.astro';
 ---
 
 <Section id="kontak" tone="ink">
-  <p class="message">{contact.message}</p>
-  <div class="actions">
+  <p class="message" data-reveal data-motion="fade">{contact.message}</p>
+  <div class="actions" data-reveal data-motion="fade">
     {profile.email && <a class="button" href={`mailto:${profile.email}`}>{profile.email}</a>}
     {profile.socials.map((social) => (
       <a class="button" href={social.href}>
@@ -32,6 +32,7 @@ import Section from './Section.astro';
   .button {
     border-color: var(--cream);
     background: var(--cream);
+    color: var(--brown);
     box-shadow: 4px 4px 0 var(--pink);
     text-transform: none;
     overflow-wrap: anywhere;

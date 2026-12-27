@@ -5,6 +5,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Motion from '../components/Motion.astro';
 import { ui } from '../data/profile';
 
 interface Props {
@@ -21,7 +22,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffe9cf" />
+    {/* Sama dengan --page di tokens.css. */}
+    <meta name="theme-color" content="#ffe9cf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a0f09" media="(prefers-color-scheme: dark)" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
@@ -32,7 +35,14 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       document.documentElement.classList.add('js');
+
+      // Pasang pilihan mode sebelum halaman digambar (lihat ThemeToggle.astro).
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
     </script>
+    <Motion />
   </head>
   <body>
     <a class="button skip-link" href="#konten">{ui.skipToContent}</a>

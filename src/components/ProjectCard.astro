@@ -11,12 +11,12 @@ const initial = project.title.charAt(0);
 const meta = [project.role, project.period].filter(Boolean).join(' · ');
 ---
 
-<article class="card project">
+<article class="card project" data-reveal data-motion="stick">
   <div class="cover">
     {project.image ? (
       <img src={project.image} alt={`Tampilan ${project.title}`} width="640" height="360" loading="lazy" />
     ) : (
-      <span aria-hidden="true">{initial}</span>
+      <span aria-hidden="true" data-motion="stamp">{initial}</span>
     )}
   </div>
   <div class="content">
@@ -55,7 +55,7 @@ const meta = [project.role, project.period].filter(Boolean).join(' · ');
   .cover {
     aspect-ratio: 16 / 9;
     border-bottom: var(--line);
-    background: repeating-linear-gradient(-45deg, var(--cream) 0 14px, var(--paper) 14px 28px);
+    background: repeating-linear-gradient(-45deg, var(--page) 0 14px, var(--paper) 14px 28px);
   }
 
   .cover img {
@@ -118,10 +118,11 @@ const meta = [project.role, project.period].filter(Boolean).join(' · ');
 
   .code {
     background: var(--slate-dark);
-    color: var(--paper);
+    color: var(--white);
   }
 
   .live {
     background: var(--green);
+    color: var(--brown);
   }
 </style>

@@ -2,15 +2,16 @@
 import { profile, ui } from '../data/profile';
 ---
 
-<div class="hero">
+{/* Kelas in-view dipasang langsung: pembuka bergerak sejak tampilan pertama, tanpa menunggu JS. */}
+<div class="hero in-view">
   <div class="container inner">
-    <p class="role">{profile.role}</p>
+    <p class="role" data-motion="stamp">{profile.role}</p>
     <h1>
-      {profile.nameLines.map((line) => <span>{line} </span>)}
+      {profile.nameLines.map((line) => <span data-motion="align">{line} </span>)}
     </h1>
-    <p class="tagline">{profile.tagline}</p>
-    <p class="location">{profile.location}</p>
-    <div class="actions">
+    <p class="tagline" data-motion="align">{profile.tagline}</p>
+    <p class="location" data-motion="fade">{profile.location}</p>
+    <div class="actions" data-motion="fade">
       <a class="button button--primary" href="#proyek">{ui.viewProjects}</a>
       <a class="button" href="#kontak">{ui.contactMe}</a>
     </div>
@@ -54,7 +55,13 @@ import { profile, ui } from '../data/profile';
   }
 
   h1 span {
+    --from: -14vw;
+
     display: block;
+  }
+
+  h1 span:nth-child(even) {
+    --from: 14vw;
   }
 
   .tagline {
@@ -73,5 +80,27 @@ import { profile, ui } from '../data/profile';
     justify-content: center;
     gap: var(--space-4);
     margin-top: var(--space-3);
+  }
+
+  /*
+   * Urutan gerak: nama dan tagline dulu, lalu sisanya, terakhir label jabatan dicap.
+   * Nama dan tagline sengaja tidak memudar: itu teks terbesar di layar, dan menundanya
+   * membuat halaman terasa lebih lambat dibuka (LCP).
+   */
+  .tagline {
+    --from: 0, 1.5rem;
+    --after: 60ms;
+  }
+
+  .location {
+    --after: 270ms;
+  }
+
+  .actions {
+    --after: 340ms;
+  }
+
+  .role {
+    --after: 500ms;
   }
 </style>

@@ -15,7 +15,7 @@ html {
 }
 
 body {
-  background: var(--cream);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.65;
@@ -58,7 +58,8 @@ button {
 mark {
   padding: 0.05em 0.15em;
   border-bottom: 2px solid var(--ink);
-  background: var(--highlight);
+  /* Berupa gambar, bukan warna, supaya bisa disapu dari kiri ke kanan. */
+  background: linear-gradient(var(--highlight) 0 0) no-repeat 0 0 / 100% 100%;
   color: inherit;
   font-weight: 700;
 }
@@ -106,7 +107,7 @@ mark {
 
 .button:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 4px 4px 0 var(--shade);
 }
 
 .button:active {
@@ -116,7 +117,7 @@ mark {
 
 .button--primary {
   background: var(--ink);
-  color: var(--cream);
+  color: var(--page);
 }
 
 .skip-link {

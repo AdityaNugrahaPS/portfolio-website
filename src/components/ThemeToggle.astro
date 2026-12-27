@@ -1,0 +1,87 @@
+---
+/**
+ * Tombol ganti mode terang/gelap. Warna kedua mode diatur di src/styles/tokens.css.
+ *
+ * Selama pengunjung tidak memilih, halaman mengikuti mode perangkatnya. Pilihan yang tersimpan
+ * dipasang lebih awal di <head> (lihat BaseLayout.astro) supaya halaman tidak berkedip.
+ */
+import { ui } from '../data/profile';
+---
+
+<button class="button theme-toggle" type="button" aria-label={ui.darkMode} aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="moon" d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z" />
+    <g class="sun">
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" />
+    </g>
+  </svg>
+</button>
+
+<style>
+  /* Tombol ini butuh JavaScript. Tanpa itu, halaman tetap mengikuti mode perangkat. */
+  .theme-toggle {
+    display: none;
+    width: 2.75rem;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  :global(.js) .theme-toggle {
+    display: inline-flex;
+  }
+
+  svg {
+    width: 1.5rem;
+    stroke-width: 2.5;
+  }
+
+  /* Bulan tampil di mode terang, matahari di mode gelap. */
+  .moon {
+    fill: light-dark(currentColor, transparent);
+  }
+
+  .sun {
+    fill: light-dark(transparent, currentColor);
+    stroke: light-dark(transparent, currentColor);
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const device = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : device.matches);
+
+  const sync = () => {
+    button?.setAttribute('aria-pressed', String(isDark()));
+
+    // Bilah alamat di HP ikut warna latar halaman.
+    const color = getComputedStyle(document.body).backgroundColor;
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+      meta.setAttribute('content', color);
+    }
+  };
+
+  button?.addEventListener('click', () => {
+    const theme = isDark() ? 'light' : 'dark';
+    // Kembali ke mode perangkat berarti mengikuti perangkat lagi, jadi pilihannya dihapus.
+    const followsDevice = (theme === 'dark') === device.matches;
+
+    if (followsDevice) delete root.dataset.theme;
+    else root.dataset.theme = theme;
+
+    try {
+      if (followsDevice) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', theme);
+    } catch {
+      // Penyimpanan diblokir: pilihan berlaku sampai halaman ditutup.
+    }
+
+    sync();
+  });
+
+  device.addEventListener('change', sync);
+  sync();
+</script>

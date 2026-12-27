@@ -3,25 +3,34 @@
  * dulu sebelum menyentuh komponen.
  */
 :root {
-  color-scheme: light;
+  /* Ikut pengaturan perangkat, kecuali pengunjung memilih sendiri lewat tombol di header. */
+  color-scheme: light dark;
 
-  /* Palet */
+  /* Ikut berubah: light-dark(mode terang, mode gelap) */
+  --page: light-dark(#ffe9cf, #1a0f09); /* latar halaman */
+  --paper: light-dark(#fffefb, #2a1a11); /* kartu dan tombol */
+  --ink: light-dark(#270f03, #ffe9cf); /* tulisan dan garis */
+  --muted: light-dark(#6b4f41, #bc9a85);
+  --slate: light-dark(#5a6f84, #2f3d4a);
+  --highlight: light-dark(rgb(249 112 40 / 0.18), rgb(249 112 40 / 0.35));
+  --shade: light-dark(var(--ink), #b4531f); /* bayangan keras */
+
+  /* Selalu gelap: pita, Kontak, footer, dan tulisan di atas warna terang */
+  --brown: light-dark(#270f03, #0f0703);
+
+  /* Sama di kedua mode */
   --cream: #ffe9cf;
-  --ink: #270f03;
-  --paper: #fffefb;
-  --slate: #5a6f84;
+  --white: #fffefb;
   --slate-dark: #374151;
   --pink: #ff69b4;
   --green: #22c55e;
-  --muted: #6b4f41;
-  --highlight: rgb(249 112 40 / 0.18);
 
   --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
   --font-sans: 'Work Sans Variable', 'Work Sans', system-ui, sans-serif;
 
   --line: 2px solid var(--ink);
-  --shadow-sm: 3px 3px 0 var(--ink);
-  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--shade);
+  --shadow: 6px 6px 0 var(--shade);
   --radius: 6px;
 
   --space-1: 0.25rem;
@@ -36,4 +45,19 @@
 
   --container: 72rem;
   --header-height: 4.5rem;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Hasil cetak selalu terang. */
+@media print {
+  :root:root {
+    color-scheme: light;
+  }
 }

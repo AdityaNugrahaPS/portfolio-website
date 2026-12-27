@@ -10,9 +10,9 @@ const initials = profile.shortName
 ---
 
 <Section id="tentang">
-  <div class="frame">
-    <div class="card about">
-      <div class="photo">
+  <div class="frame" data-reveal data-motion="fade">
+    <div class="card about" data-motion="stick">
+      <div class="photo" data-motion="stick">
         {profile.photo ? (
           <img src={profile.photo} alt={`Foto ${profile.name}`} width="480" height="600" />
         ) : (
@@ -83,6 +83,9 @@ const initials = profile.shortName
   }
 
   .photo {
+    --tilt: 12deg;
+    --after: 150ms;
+
     display: grid;
     place-items: center;
     justify-self: center;
@@ -106,7 +109,7 @@ const initials = profile.shortName
   .photo span {
     display: grid;
     place-items: center;
-    background: var(--cream);
+    background: var(--page);
     font-family: var(--font-display);
     font-size: 5rem;
   }

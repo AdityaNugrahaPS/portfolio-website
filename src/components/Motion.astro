@@ -1,0 +1,210 @@
+---
+/**
+ * SEMUA animasi isi halaman diatur di file ini, memakai Motion (https://motion.dev).
+ *
+ * Supaya situs tetap ringan:
+ * - Gerak pegas dihitung spring() saat build. Pengunjung hanya menerima CSS biasa.
+ * - Di peramban, Motion hanya memberi tahu kapan elemen masuk layar (inView).
+ * - Yang digerakkan transform dan opacity, jadi dijalankan GPU. Satu-satunya
+ *   pengecualian adalah sorotan kata kunci (mark).
+ *
+ * Dipakai lewat atribut di komponen:
+ * - data-reveal       pemicu: elemen dan isinya baru tampil saat masuk layar.
+ * - data-motion="…"   jenis gerak, untuk pemicu itu sendiri atau elemen di dalamnya.
+ */
+import { spring } from 'motion';
+
+// spring(lama gerak dalam detik, pantulan dari 0 sampai 1)
+const springs = {
+  surface: spring(0.4, 0.25),
+  detail: spring(0.25, 0.45),
+  text: spring(0.35, 0),
+};
+
+const variables = Object.entries(springs)
+  .map(([name, value]) => `--spring-${name}:${value}`)
+  .join(';');
+---
+
+<style is:inline set:html={`:root{${variables}}`}></style>
+
+<style is:global>
+  /*
+   * Kamus gerak. --after adalah jeda setelah pemicu: permukaan dulu, lalu detail,
+   * terakhir sorotan. Komponen boleh menimpanya.
+   */
+  [data-motion='stick'] {
+    --motion: motion-stick;
+    --spring: var(--spring-surface);
+    --after: 0ms;
+  }
+
+  [data-motion='align'] {
+    --motion: motion-align;
+    --spring: var(--spring-surface);
+    --after: 0ms;
+  }
+
+  [data-motion='rise'] {
+    --motion: motion-rise;
+    --spring: var(--spring-text);
+    --after: 0ms;
+  }
+
+  [data-motion='draw'] {
+    --motion: motion-draw;
+    --spring: var(--spring-text);
+    --after: 0ms;
+  }
+
+  [data-motion='stamp'] {
+    --motion: motion-stamp;
+    --spring: var(--spring-detail);
+    --after: 150ms;
+  }
+
+  [data-motion='fade'] {
+    --motion: motion-fade;
+    --spring: var(--spring-text);
+    --after: 150ms;
+  }
+
+  /* --i adalah urutan elemen di dalam kelompoknya. */
+  [data-motion='pop'] {
+    --motion: motion-pop;
+    --spring: var(--spring-detail);
+    --after: calc(150ms + var(--i, 0) * 25ms);
+  }
+
+  mark {
+    --motion: motion-mark;
+    --spring: 0.4s ease-out;
+    --after: calc(350ms + var(--i, 0) * 100ms);
+  }
+
+  /* Pemicu yang ikut bergerak langsung mulai, tanpa menunggu. */
+  [data-reveal] {
+    --after: 0ms;
+  }
+
+  /* Kartu miring bergantian ke kiri dan kanan sebelum menempel. */
+  li:nth-child(even) {
+    --tilt: -1.5deg;
+  }
+
+  /*
+   * Hanya berlaku kalau peramban mendukung pegas dan pengguna tidak meminta gerak
+   * dikurangi. Selain itu, termasuk saat dicetak, isi langsung tampil diam.
+   */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timing-function: linear(0, 1)) {
+      main {
+        overflow-x: clip;
+      }
+
+      .js [data-reveal]:not(.in-view) {
+        opacity: 0;
+      }
+
+      .in-view[data-motion],
+      .in-view [data-motion],
+      .in-view mark {
+        animation: var(--motion) var(--spring) calc(var(--delay, 0ms) + var(--after)) backwards;
+      }
+
+      /*
+       * Di layar kecil dua detail ini diam, supaya gulir tetap mulus di HP:
+       * keping keahlian jumlahnya paling banyak, dan sorotan tidak bisa dijalankan GPU.
+       */
+      @media (max-width: 48rem) {
+        .in-view [data-motion='pop'],
+        .in-view mark {
+          animation: none;
+        }
+      }
+    }
+  }
+
+  /* Ditempel seperti kertas. */
+  @keyframes motion-stick {
+    from {
+      opacity: 0;
+      transform: translateY(2.5rem) rotate(var(--tilt, 1.5deg));
+    }
+  }
+
+  /* Bergeser dari --from sampai lurus. Tidak memudar, jadi terbaca sejak frame pertama. */
+  @keyframes motion-align {
+    from {
+      transform: translate(var(--from));
+    }
+  }
+
+  /* Naik dari balik tepi induknya (lihat h2 di Section.astro). */
+  @keyframes motion-rise {
+    from {
+      transform: translateY(calc(100% + 0.35em));
+    }
+  }
+
+  /* Garis ditarik dari titik awalnya. */
+  @keyframes motion-draw {
+    from {
+      transform: scale(var(--from));
+    }
+  }
+
+  /* Dicap seperti stempel. */
+  @keyframes motion-stamp {
+    from {
+      opacity: 0;
+      transform: scale(1.8) rotate(-18deg);
+    }
+  }
+
+  @keyframes motion-fade {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes motion-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  /* Disapu seperti stabilo. */
+  @keyframes motion-mark {
+    from {
+      background-size: 0 100%;
+    }
+  }
+</style>
+
+<script>
+  import { inView } from 'motion';
+
+  /** Jeda antar elemen yang masuk layar bersamaan, dalam milidetik. */
+  const STAGGER = 70;
+
+  let order = 0;
+
+  inView(
+    '[data-reveal]',
+    (element) => {
+      if (order === 0) {
+        requestAnimationFrame(() => {
+          order = 0;
+        });
+      }
+
+      (element as HTMLElement).style.setProperty('--delay', `${order * STAGGER}ms`);
+      element.classList.add('in-view');
+      order += 1;
+    },
+    { margin: '0px 0px -80px 0px' },
+  );
+</script>

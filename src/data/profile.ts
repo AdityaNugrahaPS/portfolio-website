@@ -364,6 +364,7 @@ export const ui = {
   skipToContent: 'Lompat ke konten',
   menu: 'Menu',
   navLabel: 'Navigasi utama',
+  darkMode: 'Mode gelap',
   viewProjects: 'Lihat proyek',
   contactMe: 'Hubungi saya',
   downloadCv: 'Unduh CV',
