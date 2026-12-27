@@ -1,8 +1,11 @@
 ---
+import '@fontsource-variable/work-sans';
+import '@fontsource/anton/latin-400.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { ui } from '../data/profile';
 
 interface Props {
   title: string;
@@ -18,6 +21,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffe9cf" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
@@ -31,11 +35,40 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#konten">Lompat ke konten</a>
+    <a class="button skip-link" href="#konten">{ui.skipToContent}</a>
+    <div class="progress" aria-hidden="true"></div>
     <Header />
-    <main id="konten" class="container">
+    <main id="konten">
       <slot />
     </main>
     <Footer />
   </body>
 </html>
+
+<style>
+  /* Garis penanda posisi gulir (hanya di peramban yang mendukung). */
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    width: 100%;
+    height: 4px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      animation: progress linear;
+      animation-timeline: scroll(root);
+    }
+
+    @keyframes progress {
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+</style>

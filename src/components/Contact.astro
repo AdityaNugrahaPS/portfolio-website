@@ -3,31 +3,45 @@ import { contact, profile } from '../data/profile';
 import Section from './Section.astro';
 ---
 
-<Section id="kontak">
+<Section id="kontak" tone="ink">
   <p class="message">{contact.message}</p>
-  <a class="button button--primary" href={`mailto:${profile.email}`}>{profile.email}</a>
-  <ul class="socials">
+  <div class="actions">
+    <a class="button" href={`mailto:${profile.email}`}>{profile.email}</a>
     {profile.socials.map((social) => (
-      <li>
-        <a href={social.href}>{social.label} ↗</a>
-      </li>
+      <a class="button" href={social.href}>
+        {social.label} ↗
+      </a>
     ))}
-  </ul>
+  </div>
 </Section>
 
 <style>
   .message {
     max-width: 40rem;
+    margin-bottom: var(--space-6);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    line-height: 1.4;
   }
 
-  .button {
-    justify-self: start;
-    overflow-wrap: anywhere;
-  }
-
-  .socials {
+  .actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-5);
+  }
+
+  .button {
+    border-color: var(--cream);
+    background: var(--cream);
+    box-shadow: 4px 4px 0 var(--pink);
+    text-transform: none;
+    overflow-wrap: anywhere;
+  }
+
+  .button:hover {
+    box-shadow: 6px 6px 0 var(--pink);
+  }
+
+  .button:focus-visible {
+    outline-color: var(--cream);
   }
 </style>

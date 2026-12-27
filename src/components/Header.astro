@@ -1,18 +1,18 @@
 ---
-import { profile, sections } from '../data/profile';
+import { profile, sections, ui } from '../data/profile';
 ---
 
 <header class="site-header">
   <div class="container inner">
     <a class="brand" href="#konten">{profile.name}</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      Menu
+    <button class="button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      {ui.menu}
     </button>
-    <nav id="site-nav" aria-label="Navigasi utama">
+    <nav id="site-nav" aria-label={ui.navLabel}>
       <ul class="menu">
         {sections.map((section) => (
           <li>
-            <a href={`#${section.id}`}>{section.label}</a>
+            <a href={`#${section.id}`}>{section.nav}</a>
           </li>
         ))}
       </ul>
@@ -24,9 +24,9 @@ import { profile, sections } from '../data/profile';
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 10;
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-bg);
+    z-index: 20;
+    border-bottom: var(--line);
+    background: var(--cream);
   }
 
   .inner {
@@ -39,49 +39,59 @@ import { profile, sections } from '../data/profile';
   }
 
   .brand {
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
     text-decoration: none;
+    text-transform: uppercase;
   }
 
   .menu-toggle {
     display: none;
-    min-height: 2.5rem;
-    padding: 0 var(--space-4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: transparent;
     cursor: pointer;
   }
 
   .menu {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-5);
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border: var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
   }
 
   .menu a {
-    display: inline-block;
-    padding-block: var(--space-2);
-    color: var(--color-muted);
-    font-size: 0.9375rem;
+    display: block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
     text-decoration: none;
+    text-transform: uppercase;
   }
 
-  .menu a:hover,
+  .menu a:hover {
+    background: var(--highlight);
+  }
+
   .menu a[aria-current='true'] {
-    color: var(--color-text);
-    text-decoration: underline;
+    background: var(--ink);
+    color: var(--cream);
   }
 
   /* Tanpa JavaScript, menu tetap tampil apa adanya. */
-  @media (max-width: 40rem) {
+  @media (max-width: 58rem) {
     :global(.js) .menu-toggle {
-      display: inline-block;
+      display: inline-flex;
     }
 
     :global(.js) nav {
       display: none;
       width: 100%;
+      padding-block: var(--space-2) var(--space-4);
     }
 
     :global(.js) nav.is-open {
@@ -90,8 +100,12 @@ import { profile, sections } from '../data/profile';
 
     :global(.js) .menu {
       flex-direction: column;
-      gap: 0;
-      padding-bottom: var(--space-3);
+      border-radius: var(--radius);
+    }
+
+    :global(.js) .menu a {
+      padding-block: var(--space-3);
+      border-radius: var(--radius);
     }
   }
 </style>
@@ -122,18 +136,20 @@ import { profile, sections } from '../data/profile';
 
   // Tandai menu sesuai bagian yang sedang dibaca.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('#site-nav a')];
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const link of links) {
-          if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'true');
-          else link.removeAttribute('aria-current');
-        }
-      }
-    },
-    { rootMargin: '-40% 0px -55% 0px' },
-  );
+  const targets = [...document.querySelectorAll<HTMLElement>('main section[id]')];
 
-  document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section));
+  const markCurrent = () => {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atBottom
+      ? targets.at(-1)
+      : targets.filter((target) => target.getBoundingClientRect().top <= window.innerHeight * 0.4).at(-1);
+
+    for (const link of links) {
+      if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+
+  window.addEventListener('scroll', markCurrent, { passive: true });
+  markCurrent();
 </script>

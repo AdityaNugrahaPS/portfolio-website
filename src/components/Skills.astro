@@ -1,41 +1,53 @@
 ---
 import { skillGroups } from '../data/profile';
 import Section from './Section.astro';
-import Tags from './Tags.astro';
 ---
 
 <Section id="keahlian">
-  <dl class="groups">
+  <ul class="groups">
     {skillGroups.map((group) => (
-      <div class="group">
-        <dt>{group.title}</dt>
-        <dd>
-          <Tags items={group.items} label={group.title} />
-        </dd>
-      </div>
+      <li class="card group">
+        <h3>{group.title}</h3>
+        <ul class="tiles">
+          {group.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </li>
     ))}
-  </dl>
+  </ul>
 </Section>
 
 <style>
   .groups {
     display: grid;
-    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
   }
 
   .group {
-    display: grid;
-    gap: var(--space-2);
+    padding: var(--space-5);
   }
 
-  dt {
-    font-weight: 600;
+  h3 {
+    margin-bottom: var(--space-4);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    text-transform: uppercase;
   }
 
-  @media (min-width: 40rem) {
-    .group {
-      grid-template-columns: 9rem minmax(0, 1fr);
-      gap: var(--space-5);
-    }
+  .tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .tiles li {
+    padding: var(--space-2) var(--space-3);
+    border: var(--line);
+    border-radius: var(--radius);
+    background: var(--cream);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.875rem;
+    font-weight: 700;
   }
 </style>

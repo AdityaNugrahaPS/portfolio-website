@@ -1,21 +1,31 @@
 ---
 import { experiences } from '../data/profile';
+import Highlight from './Highlight.astro';
 import Section from './Section.astro';
-import Tags from './Tags.astro';
 ---
 
 <Section id="pengalaman">
   <ol class="timeline">
-    {experiences.map((item) => (
+    {experiences.map((item, index) => (
       <li class="item">
-        <p class="period">{item.period}</p>
-        <div class="detail">
-          <h3>
-            {item.role} <span class="company">· {item.company}</span>
-          </h3>
-          <p>{item.summary}</p>
-          <Tags items={item.stack} />
-        </div>
+        <span class="marker" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <article class="card entry">
+          <header>
+            <h3>{item.title}</h3>
+            <p class="org">{item.org}</p>
+            <p class="period">{item.period}</p>
+          </header>
+          <ul class="points">
+            {item.highlights.map((point) => (
+              <li>
+                {/* Dibungkus <span> agar teks dan sorotan tetap satu kolom grid. */}
+                <span>
+                  <Highlight text={point} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </article>
       </li>
     ))}
   </ol>
@@ -24,38 +34,85 @@ import Tags from './Tags.astro';
 <style>
   .timeline {
     display: grid;
-    gap: var(--space-7);
+    gap: var(--space-6);
   }
 
   .item {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .period {
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-  }
-
-  .detail {
+    position: relative;
     display: grid;
     gap: var(--space-3);
   }
 
+  .marker {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: var(--line);
+    border-radius: var(--radius);
+    background: var(--cream);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .entry {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
   h3 {
-    font-size: 1.0625rem;
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-transform: uppercase;
   }
 
-  .company {
-    color: var(--color-muted);
-    font-weight: 400;
+  .org {
+    font-weight: 600;
   }
 
-  @media (min-width: 40rem) {
+  .period {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .points {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  .points li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .points li::before {
+    content: '✦';
+  }
+
+  @media (min-width: 48rem) {
     .item {
-      grid-template-columns: 9rem minmax(0, 1fr);
+      grid-template-columns: 2.75rem minmax(0, 1fr);
       gap: var(--space-5);
+    }
+
+    /* Garis penghubung antar nomor. */
+    .item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      top: 2.75rem;
+      bottom: calc(-1 * var(--space-6));
+      left: calc(1.375rem - 1px);
+      width: 2px;
+      background: var(--ink);
+    }
+
+    .entry {
+      grid-template-columns: 17rem minmax(0, 1fr);
+      gap: var(--space-6);
+      padding: var(--space-6);
     }
   }
 </style>

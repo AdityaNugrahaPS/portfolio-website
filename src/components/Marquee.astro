@@ -1,0 +1,59 @@
+---
+import { marquee } from '../data/profile';
+
+// Diulang supaya pita selalu lebih lebar dari layar. Dua salinan untuk putaran mulus.
+const run = Array.from({ length: 4 }, () => marquee).flat();
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    {[0, 1].map(() => (
+      <ul class="run">
+        {run.map((word) => <li>{word}</li>)}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: slide 40s linear infinite;
+  }
+
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+
+  .run {
+    display: flex;
+  }
+
+  li {
+    padding-block: var(--space-4);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  li::after {
+    content: '✦';
+    margin-inline: var(--space-5);
+    color: var(--pink);
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import { quote } from '../data/profile';
+---
+
+{quote && (
+  <div class="band">
+    <blockquote class="container">“{quote}”</blockquote>
+  </div>
+)}
+
+<style>
+  .band {
+    padding-block: var(--space-8);
+    background: var(--ink);
+    color: var(--pink);
+    text-align: center;
+  }
+
+  blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+</style>
