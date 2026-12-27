@@ -1,0 +1,139 @@
+---
+import { profile, sections } from '../data/profile';
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="#konten">{profile.name}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+    <nav id="site-nav" aria-label="Navigasi utama">
+      <ul class="menu">
+        {sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`}>{section.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-4);
+    min-height: var(--header-height);
+  }
+
+  .brand {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .menu-toggle {
+    display: none;
+    min-height: 2.5rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+
+  .menu a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .menu a:hover,
+  .menu a[aria-current='true'] {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  /* Tanpa JavaScript, menu tetap tampil apa adanya. */
+  @media (max-width: 40rem) {
+    :global(.js) .menu-toggle {
+      display: inline-block;
+    }
+
+    :global(.js) nav {
+      display: none;
+      width: 100%;
+    }
+
+    :global(.js) nav.is-open {
+      display: block;
+    }
+
+    :global(.js) .menu {
+      flex-direction: column;
+      gap: 0;
+      padding-bottom: var(--space-3);
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#site-nav');
+
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-open', open);
+  };
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  nav?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav?.classList.contains('is-open')) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+
+  // Tandai menu sesuai bagian yang sedang dibaca.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#site-nav a')];
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links) {
+          if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
+      }
+    },
+    { rootMargin: '-40% 0px -55% 0px' },
+  );
+
+  document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section));
+</script>

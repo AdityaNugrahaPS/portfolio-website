@@ -1,0 +1,41 @@
+---
+import { skillGroups } from '../data/profile';
+import Section from './Section.astro';
+import Tags from './Tags.astro';
+---
+
+<Section id="keahlian">
+  <dl class="groups">
+    {skillGroups.map((group) => (
+      <div class="group">
+        <dt>{group.title}</dt>
+        <dd>
+          <Tags items={group.items} label={group.title} />
+        </dd>
+      </div>
+    ))}
+  </dl>
+</Section>
+
+<style>
+  .groups {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .group {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  @media (min-width: 40rem) {
+    .group {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+  }
+</style>

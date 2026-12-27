@@ -1,0 +1,61 @@
+---
+import { experiences } from '../data/profile';
+import Section from './Section.astro';
+import Tags from './Tags.astro';
+---
+
+<Section id="pengalaman">
+  <ol class="timeline">
+    {experiences.map((item) => (
+      <li class="item">
+        <p class="period">{item.period}</p>
+        <div class="detail">
+          <h3>
+            {item.role} <span class="company">· {item.company}</span>
+          </h3>
+          <p>{item.summary}</p>
+          <Tags items={item.stack} />
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  .timeline {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .item {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .period {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .detail {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+  }
+
+  .company {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+
+  @media (min-width: 40rem) {
+    .item {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+  }
+</style>

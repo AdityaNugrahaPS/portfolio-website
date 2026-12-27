@@ -1,0 +1,18 @@
+---
+import { about } from '../data/profile';
+import Section from './Section.astro';
+---
+
+<Section id="tentang">
+  <div class="prose">
+    {about.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+</Section>
+
+<style>
+  .prose {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 40rem;
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Experience from '../components/Experience.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import { profile, sections, type SectionId } from '../data/profile';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const views = {
+  tentang: About,
+  pengalaman: Experience,
+  proyek: Projects,
+  keahlian: Skills,
+  kontak: Contact,
+} satisfies Record<SectionId, unknown>;
+---
+
+<BaseLayout title={`${profile.name} — ${profile.role}`} description={profile.tagline}>
+  <Hero />
+  {sections.map(({ id }) => {
+    const View = views[id];
+    return <View />;
+  })}
+</BaseLayout>

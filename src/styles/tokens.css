@@ -1,0 +1,45 @@
+/*
+ * Nilai tema terpusat di sini. Untuk mengganti tampilan, ubah variabel ini
+ * dulu sebelum menyentuh komponen.
+ */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #fafaf9;
+  --color-surface: #ffffff;
+  --color-text: #18181b;
+  --color-muted: #5f5f66;
+  --color-border: #e4e4e7;
+  --color-accent: #18181b;
+  --color-accent-contrast: #fafaf9;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: var(--font-sans);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --radius: 0.75rem;
+  --container: 68rem;
+  --header-height: 4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0c0c0e;
+    --color-surface: #141417;
+    --color-text: #f4f4f5;
+    --color-muted: #a1a1aa;
+    --color-border: #27272a;
+    --color-accent: #f4f4f5;
+    --color-accent-contrast: #0c0c0e;
+  }
+}

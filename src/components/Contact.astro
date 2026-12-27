@@ -1,0 +1,33 @@
+---
+import { contact, profile } from '../data/profile';
+import Section from './Section.astro';
+---
+
+<Section id="kontak">
+  <p class="message">{contact.message}</p>
+  <a class="button button--primary" href={`mailto:${profile.email}`}>{profile.email}</a>
+  <ul class="socials">
+    {profile.socials.map((social) => (
+      <li>
+        <a href={social.href}>{social.label} ↗</a>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .message {
+    max-width: 40rem;
+  }
+
+  .button {
+    justify-self: start;
+    overflow-wrap: anywhere;
+  }
+
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+</style>

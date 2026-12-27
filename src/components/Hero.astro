@@ -1,0 +1,44 @@
+---
+import { profile } from '../data/profile';
+---
+
+<div class="hero">
+  <p class="meta">{profile.role} · {profile.location}</p>
+  <h1>{profile.name}</h1>
+  <p class="tagline">{profile.tagline}</p>
+  <div class="actions">
+    <a class="button button--primary" href="#proyek">Lihat proyek</a>
+    <a class="button" href="#kontak">Hubungi saya</a>
+  </div>
+</div>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-9);
+  }
+
+  .meta {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    letter-spacing: -0.03em;
+  }
+
+  .tagline {
+    max-width: 36rem;
+    color: var(--color-muted);
+    font-size: 1.125rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>
