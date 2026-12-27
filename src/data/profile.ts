@@ -101,7 +101,7 @@ export const profile = {
   location: 'Pekanbaru, Indonesia',
   tagline: 'Saya membangun pipeline data, model machine learning, dan aplikasi AI berbasis RAG.',
   /** Kosong = tombol email disembunyikan. */
-  email: '',
+  email: 'adtvnus.developer@gmail.com',
   /** Contoh: '/foto.jpg'. Kosong = inisial nama. */
   photo: '',
   /** Contoh: '/cv.pdf'. Kosong = tombol CV disembunyikan. */
