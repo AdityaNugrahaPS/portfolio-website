@@ -40,6 +40,7 @@ Semua teks ada di `src/data/profile.ts`.
 | Tombol Kode / Live | Isi `repo` / `live`. Kosong berarti tombol tidak tampil |
 | Menyorot kata | Apit dengan dua bintang: `**kata**` (bio dan poin pengalaman) |
 | Kutipan besar | Isi `quote`. Kosong berarti tidak tampil |
+| Kata raksasa di pembuka | Ubah `bigWords` (lihat [Mode heboh](#mode-heboh)) |
 
 ## Animasi
 
@@ -82,6 +83,23 @@ Warna kedua mode ditulis berdampingan di `src/styles/tokens.css`: `light-dark(te
 Untuk bagian baru, pakai variabel ini dan bukan kode warna langsung, supaya ikut berubah.
 Kalau `--page` diganti, samakan juga `theme-color` di `src/layouts/BaseLayout.astro`.
 
+## Mode heboh
+
+Sakelar di bawah nama memunculkan baris kata raksasa yang meluncur menutup bagian pembuka.
+Semuanya ada di `src/components/BigWords.astro`.
+
+| Mengubah | Di mana |
+| --- | --- |
+| Kata dan gambarnya | `bigWords` di `src/data/profile.ts`. Gambar disisipkan sebelum kata terakhir |
+| Tulisan sakelar | `ui.partyMode` di file yang sama. Kalau lebih panjang, lebarkan `--width` di `.switch` |
+| Kemiringan dan letak gambar | `layout` di `BigWords.astro` |
+
+Gambarnya di `public/big-words/`: persegi 384 × 384 piksel, WebP, latar transparan, masing-masing ±13 KB.
+Kelimanya dibuat khusus untuk situs ini, bukan aset orang lain.
+
+Supaya tetap ringan, sakelarnya kotak centang biasa yang dibaca CSS, tanpa JavaScript, dan gambarnya baru
+diunduh saat sakelar disentuh. Di HP gambarnya tidak punya gerakan sendiri.
+
 ## Struktur
 
 ```
@@ -92,6 +110,8 @@ src/
   layouts/            kerangka HTML
   components/         header, footer, dan tiap bagian halaman
   pages/index.astro   merangkai bagian sesuai urutan di profile.ts
+public/
+  big-words/          gambar untuk Mode heboh
 ```
 
 ## Menambah bagian baru

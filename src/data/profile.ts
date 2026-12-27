@@ -44,6 +44,11 @@ export interface Certificate {
   href: string;
 }
 
+export interface BigWord {
+  text: string;
+  image: string;
+}
+
 export interface SkillGroup {
   title: string;
   items: string[];
@@ -114,6 +119,18 @@ export const profile = {
 
 /** Teks berjalan di bawah bagian pembuka. */
 export const marquee: string[] = [profile.role, 'Machine Learning', 'NLP', 'RAG & LLM', 'Data Pipeline'];
+
+/**
+ * Baris kata raksasa yang muncul saat sakelar di bagian pembuka dinyalakan.
+ * Gambarnya disisipkan sebelum kata terakhir. Pakai gambar persegi berlatar transparan.
+ */
+export const bigWords: BigWord[] = [
+  { text: 'Data Engineer', image: '/big-words/database.webp' },
+  { text: 'Machine Learning', image: '/big-words/brain.webp' },
+  { text: 'NLP', image: '/big-words/bubble.webp' },
+  { text: 'RAG & LLM', image: '/big-words/robot.webp' },
+  { text: 'Data Pipeline', image: '/big-words/pipeline.webp' },
+];
 
 export const about: string[] = [
   'Halo, saya Aditya, mahasiswa **Teknik Informatika Universitas Riau** dengan fokus pada data engineering dan machine learning.',
@@ -365,6 +382,7 @@ export const ui = {
   menu: 'Menu',
   navLabel: 'Navigasi utama',
   darkMode: 'Mode gelap',
+  partyMode: 'Mode heboh',
   viewProjects: 'Lihat proyek',
   contactMe: 'Hubungi saya',
   downloadCv: 'Unduh CV',

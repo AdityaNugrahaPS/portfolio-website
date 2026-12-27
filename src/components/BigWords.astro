@@ -1,0 +1,266 @@
+---
+/**
+ * Sakelar "Mode heboh" dan baris kata raksasa yang meluncur menutup bagian pembuka.
+ * Kata dan gambarnya diatur di profile.ts (bigWords).
+ *
+ * Supaya situs tetap ringan:
+ * - Tidak ada JavaScript. Sakelarnya kotak centang, dan CSS membaca keadaannya.
+ * - Gambar baru diunduh saat sakelar disentuh, bukan saat halaman dibuka.
+ *
+ * Dipakai di Hero.astro: induknya harus position: relative, dan .actions di sebelahnya
+ * tetap terlihat di atas baris.
+ */
+import { bigWords, ui } from '../data/profile';
+
+/**
+ * Tiap baris dari atas ke bawah: kemiringan (derajat), lalu letak gambarnya (persen dari
+ * kiri) di layar melebar dan di layar tegak seperti HP. Letaknya dipilih supaya tidak tertutup sakelar dan tombol.
+ * Barisnya sengaja lebih banyak dari yang terlihat, supaya sudut layar ikut tertutup.
+ */
+const layout = [
+  { tilt: 6, wide: 30, narrow: 40 },
+  { tilt: 7, wide: 30, narrow: 70 },
+  { tilt: 5.5, wide: 76, narrow: 30 },
+  { tilt: 7, wide: 24, narrow: 73 },
+  { tilt: 5, wide: 57, narrow: 1 },
+  { tilt: 6.5, wide: 73, narrow: 72 },
+  { tilt: 5, wide: 20, narrow: 40 },
+  { tilt: 6.5, wide: 75, narrow: 70 },
+  { tilt: 5.5, wide: 75, narrow: 40 },
+];
+
+/** Panjang teks di tiap sisi gambar, dalam em. Cukup untuk layar selebar 5120px. */
+const REACH = 28;
+
+const rows = layout.map((place, index) => {
+  // Kata pertama jatuh di baris ketiga, yaitu baris teratas yang terlihat utuh.
+  const { text, image } = bigWords[(index + bigWords.length * 2 - 2) % bigWords.length];
+  const words = text.split(' ');
+  const last = words.pop();
+  const repeated = Array(Math.ceil(REACH / (text.length * 0.42))).fill(text);
+
+  return {
+    ...place,
+    image,
+    // Gambar menyela sebelum kata terakhir: DATA [gambar] ENGINEER.
+    before: [...repeated, words.join(' ')].join(' '),
+    after: [last, ...repeated].join(' '),
+  };
+});
+---
+
+<input
+  class="switch"
+  type="checkbox"
+  role="switch"
+  aria-label={ui.partyMode}
+  autocomplete="off"
+  data-motion="fade"
+/>
+<div class="words" aria-hidden="true">
+  {rows.map(({ tilt, wide, narrow, image, before, after }, index) => (
+    <div class="row" style={`--i:${index};--tilt:${tilt}deg;--wide:${wide}%;--narrow:${narrow}%`}>
+      <span>{before}</span>
+      {image && <i style={`--image:url(${image})`} />}
+      <span>{after}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .switch {
+    --width: 11.5rem;
+    --knob: 2.5rem;
+    --inset: 0.375rem;
+
+    position: relative;
+    z-index: 2;
+    width: var(--width);
+    height: calc(var(--knob) + 2 * var(--inset) + 4px);
+    border: var(--line);
+    border-radius: 999px;
+    appearance: none;
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    cursor: pointer;
+    /* Mode kontras tinggi Windows akan menyamarkan kenopnya kalau warnanya ikut diganti. */
+    forced-color-adjust: none;
+    transition:
+      transform 0.12s,
+      box-shadow 0.12s;
+  }
+
+  .switch:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--shade);
+  }
+
+  .switch::before,
+  .switch::after {
+    position: absolute;
+    top: var(--inset);
+    height: var(--knob);
+    transition:
+      transform var(--spring-text),
+      background-color 0.2s;
+  }
+
+  .switch::before {
+    content: '';
+    left: var(--inset);
+    width: var(--knob);
+    border: var(--line);
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .switch::after {
+    content: attr(aria-label);
+    right: 0;
+    left: calc(var(--knob) + var(--inset));
+    display: grid;
+    place-content: center;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .switch:checked::before {
+    background: var(--green);
+    transform: translateX(calc(var(--width) - var(--knob) - 2 * var(--inset) - 4px));
+  }
+
+  .switch:checked::after {
+    transform: translateX(calc(-1 * (var(--knob) + var(--inset))));
+  }
+
+  .words {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-content: center;
+    grid-template-columns: 106%;
+    overflow: hidden;
+    container-type: size;
+    pointer-events: none;
+  }
+
+  /* Alas yang menutup nama, supaya tidak mengintip dari celah antar baris. */
+  .words::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--page);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .switch:checked ~ .words::before {
+    opacity: 1;
+    transition-delay: 0.35s;
+  }
+
+  /*
+   * Ukuran huruf mengikuti bagian pembuka: di layar lebar pas lima baris, di layar
+   * HP mengikuti lebar supaya katanya masih terbaca, paling banyak delapan baris.
+   */
+  .row {
+    --from: -110%;
+    --delay: calc(var(--i) * 45ms);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, var(--wide)) auto minmax(0, 1fr);
+    align-items: center;
+    overflow-x: clip;
+    border-block: var(--line);
+    background: var(--brown);
+    color: var(--cream);
+    font-family: var(--font-display);
+    font-size: 7rem;
+    font-size: clamp(11.2cqb, 21.7cqi, 17.8cqb);
+    line-height: 1.12;
+    text-transform: uppercase;
+    white-space: nowrap;
+    visibility: hidden;
+    transform: rotate(var(--tilt)) translateX(var(--from));
+    transition:
+      transform 0.4s cubic-bezier(0.7, 0, 0.84, 0),
+      visibility 0s 0.4s;
+  }
+
+  .row:nth-child(even) {
+    --from: 110%;
+  }
+
+  .switch:checked ~ .words .row {
+    visibility: visible;
+    transform: rotate(var(--tilt));
+    transition: transform var(--spring-strip) var(--delay);
+  }
+
+  .row span:first-child {
+    justify-self: end;
+  }
+
+  /* Berdiri di garis bawah barisnya, kepalanya menyembul ke baris di atas. */
+  .row i {
+    align-self: end;
+    width: 1.3em;
+    height: 1.3em;
+    margin: -0.3em 0.12em 0;
+    background: center / contain no-repeat;
+    scale: 0;
+    transition: scale 0s 0.4s;
+  }
+
+  .switch:checked ~ .words .row i {
+    scale: 1;
+    transition: scale var(--spring-detail) calc(var(--delay) + 0.45s);
+  }
+
+  .switch:is(:hover, :focus-visible, :checked) ~ .words .row i {
+    background-image: var(--image);
+  }
+
+  @container (max-aspect-ratio: 4 / 5) {
+    .row {
+      grid-template-columns: minmax(0, var(--narrow)) auto minmax(0, 1fr);
+    }
+  }
+
+  /* Di HP gambar ikut meluncur bersama barisnya, tanpa gerakan sendiri, supaya tetap mulus. */
+  @media (max-width: 48rem) {
+    .row i {
+      scale: 1;
+    }
+  }
+
+  /* Tombol tetap di atas baris, dengan warna yang tidak tenggelam di pita gelap. */
+  .switch ~ :global(.actions) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .switch:checked ~ :global(.actions .button--primary) {
+    border-color: var(--brown);
+    background: var(--pink);
+    color: var(--brown);
+  }
+
+  .switch:checked:focus-visible,
+  .switch:checked ~ :global(.actions .button:focus-visible) {
+    outline-color: var(--cream);
+    box-shadow: 0 0 0 3px var(--brown);
+  }
+
+  @media print {
+    .switch,
+    .words {
+      display: none;
+    }
+  }
+</style>

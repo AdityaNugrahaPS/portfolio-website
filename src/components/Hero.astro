@@ -1,5 +1,6 @@
 ---
 import { profile, ui } from '../data/profile';
+import BigWords from './BigWords.astro';
 ---
 
 {/* Kelas in-view dipasang langsung: pembuka bergerak sejak tampilan pertama, tanpa menunggu JS. */}
@@ -9,6 +10,7 @@ import { profile, ui } from '../data/profile';
     <h1>
       {profile.nameLines.map((line) => <span data-motion="align">{line} </span>)}
     </h1>
+    <BigWords />
     <p class="tagline" data-motion="align">{profile.tagline}</p>
     <p class="location" data-motion="fade">{profile.location}</p>
     <div class="actions" data-motion="fade">
@@ -20,10 +22,12 @@ import { profile, ui } from '../data/profile';
 
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
     display: grid;
     align-content: center;
     min-height: min(52rem, calc(100svh - var(--header-height) - 4rem));
-    padding-block: var(--space-7);
+    padding-block: clamp(var(--space-5), 4svh, var(--space-7));
     text-align: center;
   }
 
@@ -48,7 +52,7 @@ import { profile, ui } from '../data/profile';
 
   h1 {
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, min(12.5vw, 21svh), 10.5rem);
+    font-size: clamp(2.75rem, min(12.5vw, 19svh), 10.5rem);
     font-weight: 400;
     line-height: 1.02;
     text-transform: uppercase;
