@@ -1,0 +1,120 @@
+---
+import { sections, type SectionId } from '../data/profile';
+
+interface Props {
+  id: SectionId;
+  tone?: 'cream' | 'slate' | 'ink';
+}
+
+const { id, tone = 'cream' } = Astro.props;
+const index = sections.findIndex((section) => section.id === id);
+const section = sections[index];
+const number = String(index + 1).padStart(2, '0');
+---
+
+<section id={id} class:list={['section', tone]} aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <header class="head" data-reveal>
+      <span class="number" aria-hidden="true" data-motion="stamp">{number}</span>
+      <h2 id={`${id}-title`}>
+        <span class="title" data-motion="rise">{section?.title}</span>
+      </h2>
+      {section?.description && <p class="description" data-motion="fade">{section.description}</p>}
+      <span class="rule" aria-hidden="true" data-motion="draw"></span>
+    </header>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .slate {
+    border-block: var(--line);
+    background: var(--slate);
+    color: var(--white);
+  }
+
+  .ink {
+    background: var(--brown);
+    /* Garis atas. Di mode terang warnanya menyatu dengan latarnya. */
+    box-shadow: inset 0 2px 0 var(--ink);
+    color: var(--cream);
+  }
+
+  .head {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-7);
+    padding-bottom: calc(var(--space-4) + 2px);
+  }
+
+  .rule {
+    --from: 0, 1;
+
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: currentColor;
+    transform-origin: left;
+  }
+
+  .number {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--page);
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+
+  .slate .number,
+  .ink .number {
+    background: var(--cream);
+    color: var(--brown);
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: uppercase;
+    /* Batas tempat judul muncul. Dilebihkan 0.35em supaya ekor dan aksen huruf tidak terpotong. */
+    overflow: clip;
+    padding-block: 0.35em;
+    margin-block: -0.35em;
+  }
+
+  .title {
+    display: block;
+  }
+
+  .description {
+    grid-column: 1 / -1;
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 58rem) {
+    .section {
+      padding-block: var(--space-9);
+    }
+
+    .head {
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 16rem);
+    }
+
+    .description {
+      grid-column: auto;
+      text-align: right;
+    }
+  }
+</style>

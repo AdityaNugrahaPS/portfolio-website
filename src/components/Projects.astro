@@ -1,0 +1,23 @@
+---
+import { projects } from '../data/profile';
+import ProjectCard from './ProjectCard.astro';
+import Section from './Section.astro';
+---
+
+<Section id="proyek" tone="slate">
+  <ul class="grid">
+    {projects.map((project) => (
+      <li>
+        <ProjectCard project={project} />
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-6);
+  }
+</style>

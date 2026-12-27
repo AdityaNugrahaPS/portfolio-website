@@ -1,0 +1,48 @@
+---
+import { contact, profile } from '../data/profile';
+import Section from './Section.astro';
+---
+
+<Section id="kontak" tone="ink">
+  <p class="message" data-reveal data-motion="fade">{contact.message}</p>
+  <div class="actions" data-reveal data-motion="fade">
+    {profile.email && <a class="button" href={`mailto:${profile.email}`}>{profile.email}</a>}
+    {profile.socials.map((social) => (
+      <a class="button" href={social.href}>
+        {social.label} ↗
+      </a>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .message {
+    max-width: 40rem;
+    margin-bottom: var(--space-6);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    line-height: 1.4;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+
+  .button {
+    border-color: var(--cream);
+    background: var(--cream);
+    color: var(--brown);
+    box-shadow: 4px 4px 0 var(--pink);
+    text-transform: none;
+    overflow-wrap: anywhere;
+  }
+
+  .button:hover {
+    box-shadow: 6px 6px 0 var(--pink);
+  }
+
+  .button:focus-visible {
+    outline-color: var(--cream);
+  }
+</style>

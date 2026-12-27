@@ -1,0 +1,57 @@
+---
+import { skillGroups } from '../data/profile';
+import Section from './Section.astro';
+---
+
+<Section id="keahlian">
+  <ul class="groups">
+    {skillGroups.map((group) => (
+      <li class="card group" data-reveal data-motion="stick">
+        <h3>{group.title}</h3>
+        <ul class="tiles">
+          {group.items.map((item, index) => (
+            <li data-motion="pop" style={`--i: ${index}`}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .group {
+    padding: var(--space-5);
+  }
+
+  h3 {
+    margin-bottom: var(--space-4);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  .tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .tiles li {
+    padding: var(--space-2) var(--space-3);
+    border: var(--line);
+    border-radius: var(--radius);
+    background: var(--page);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+</style>

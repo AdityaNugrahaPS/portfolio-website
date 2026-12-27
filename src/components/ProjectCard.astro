@@ -1,0 +1,128 @@
+---
+import { ui, type Project } from '../data/profile';
+import Tags from './Tags.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const initial = project.title.charAt(0);
+const meta = [project.role, project.period].filter(Boolean).join(' · ');
+---
+
+<article class="card project" data-reveal data-motion="stick">
+  <div class="cover">
+    {project.image ? (
+      <img src={project.image} alt={`Tampilan ${project.title}`} width="640" height="360" loading="lazy" />
+    ) : (
+      <span aria-hidden="true" data-motion="stamp">{initial}</span>
+    )}
+  </div>
+  <div class="content">
+    <div>
+      <h3>{project.title}</h3>
+      <p class="subtitle">{project.subtitle}</p>
+    </div>
+    {meta && <p class="meta">{meta}</p>}
+    <p class="summary">{project.summary}</p>
+    <Tags items={project.stack} label="Teknologi" />
+    {(project.repo || project.live) && (
+      <div class="actions">
+        {project.repo && (
+          <a class="button code" href={project.repo} aria-label={`${ui.code}: ${project.title}`}>
+            {ui.code} ↗
+          </a>
+        )}
+        {project.live && (
+          <a class="button live" href={project.live} aria-label={`${ui.live}: ${project.title}`}>
+            {ui.live} ↗
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .cover {
+    aspect-ratio: 16 / 9;
+    border-bottom: var(--line);
+    background: repeating-linear-gradient(-45deg, var(--page) 0 14px, var(--paper) 14px 28px);
+  }
+
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cover span {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+  }
+
+  .content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .meta {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .summary {
+    font-size: 0.9375rem;
+  }
+
+  .actions {
+    display: flex;
+    align-self: stretch;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  .actions .button {
+    flex: 1;
+  }
+
+  .code {
+    background: var(--slate-dark);
+    color: var(--white);
+  }
+
+  .live {
+    background: var(--green);
+    color: var(--brown);
+  }
+</style>

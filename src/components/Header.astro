@@ -1,0 +1,170 @@
+---
+import { profile, sections, ui } from '../data/profile';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="#konten">{profile.shortName}</a>
+    <ThemeToggle />
+    <button class="button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      {ui.menu}
+    </button>
+    <nav id="site-nav" aria-label={ui.navLabel}>
+      <ul class="menu">
+        {sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`}>{section.nav}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: var(--line);
+    background: var(--page);
+  }
+
+  /* Tinggi barisnya tetap. Kalau sempit, namanya yang jadi dua baris, bukan headernya. */
+  .inner {
+    display: grid;
+    grid-template: var(--header-height) / minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: var(--space-4);
+  }
+
+  .brand {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .menu-toggle {
+    display: none;
+    cursor: pointer;
+  }
+
+  nav {
+    grid-column: 3;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border: var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .menu a {
+    display: block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .menu a:hover {
+    background: var(--highlight);
+  }
+
+  .menu a[aria-current='true'] {
+    background: var(--ink);
+    color: var(--page);
+  }
+
+  /* Tanpa JavaScript, menu tetap tampil apa adanya. */
+  @media (max-width: 58rem) {
+    .inner {
+      column-gap: var(--space-3);
+    }
+
+    nav {
+      grid-column: 1 / -1;
+    }
+
+    :global(.js) .menu-toggle {
+      display: inline-flex;
+    }
+
+    :global(.js) nav {
+      display: none;
+      width: 100%;
+      padding-block: var(--space-2) var(--space-4);
+    }
+
+    :global(.js) nav.is-open {
+      display: block;
+    }
+
+    :global(.js) .menu {
+      flex-direction: column;
+      border-radius: var(--radius);
+    }
+
+    :global(.js) .menu a {
+      padding-block: var(--space-3);
+      border-radius: var(--radius);
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#site-nav');
+
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-open', open);
+  };
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  nav?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav?.classList.contains('is-open')) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+
+  // Tandai menu sesuai bagian yang sedang dibaca.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#site-nav a')];
+  const targets = [...document.querySelectorAll<HTMLElement>('main section[id]')];
+
+  const markCurrent = () => {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atBottom
+      ? targets.at(-1)
+      : targets.filter((target) => target.getBoundingClientRect().top <= window.innerHeight * 0.4).at(-1);
+
+    for (const link of links) {
+      if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+
+  window.addEventListener('scroll', markCurrent, { passive: true });
+  markCurrent();
+</script>

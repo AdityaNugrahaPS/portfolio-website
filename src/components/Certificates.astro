@@ -1,0 +1,71 @@
+---
+import { certificates, ui } from '../data/profile';
+import Section from './Section.astro';
+---
+
+<Section id="sertifikat">
+  <ul class="grid">
+    {certificates.map((item) => (
+      <li class="card certificate" data-reveal data-motion="stick">
+        <p class="category">{item.category}</p>
+        <h3>{item.title}</h3>
+        <p>{item.issuer}</p>
+        {item.note && <p class="note">{item.note}</p>}
+        {item.href && (
+          <a class="button" href={item.href} aria-label={`${ui.view}: ${item.title}`}>
+            {ui.view} ↗
+          </a>
+        )}
+        <p class="year" data-motion="stamp">{item.year}</p>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .certificate {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .category {
+    padding: 0.125rem var(--space-3);
+    background: var(--ink);
+    color: var(--page);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .year {
+    align-self: flex-end;
+    margin-top: auto;
+    color: color-mix(in srgb, var(--ink) 55%, transparent);
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 1;
+  }
+</style>
