@@ -10,6 +10,7 @@ import Section from './Section.astro';
         <p class="category">{item.category}</p>
         <h3>{item.title}</h3>
         <p>{item.issuer}</p>
+        {item.note && <p class="note">{item.note}</p>}
         {item.href && (
           <a class="button" href={item.href} aria-label={`${ui.view}: ${item.title}`}>
             {ui.view} ↗
@@ -48,9 +49,15 @@ import Section from './Section.astro';
 
   h3 {
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: 1.625rem;
     font-weight: 400;
     text-transform: uppercase;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 700;
   }
 
   .year {

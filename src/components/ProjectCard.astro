@@ -7,7 +7,8 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const initial = project.title.replace('[Isi]', '').trim().charAt(0);
+const initial = project.title.charAt(0);
+const meta = [project.role, project.period].filter(Boolean).join(' · ');
 ---
 
 <article class="card project">
@@ -23,7 +24,7 @@ const initial = project.title.replace('[Isi]', '').trim().charAt(0);
       <h3>{project.title}</h3>
       <p class="subtitle">{project.subtitle}</p>
     </div>
-    <p class="meta">{project.role} · {project.period}</p>
+    {meta && <p class="meta">{meta}</p>}
     <p class="summary">{project.summary}</p>
     <Tags items={project.stack} label="Teknologi" />
     {(project.repo || project.live) && (

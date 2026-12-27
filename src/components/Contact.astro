@@ -6,7 +6,7 @@ import Section from './Section.astro';
 <Section id="kontak" tone="ink">
   <p class="message">{contact.message}</p>
   <div class="actions">
-    <a class="button" href={`mailto:${profile.email}`}>{profile.email}</a>
+    {profile.email && <a class="button" href={`mailto:${profile.email}`}>{profile.email}</a>}
     {profile.socials.map((social) => (
       <a class="button" href={social.href}>
         {social.label} ↗

@@ -1,37 +1,63 @@
 ---
-import { experiences } from '../data/profile';
+import { experienceGroups } from '../data/profile';
 import Highlight from './Highlight.astro';
 import Section from './Section.astro';
 ---
 
 <Section id="pengalaman">
-  <ol class="timeline">
-    {experiences.map((item, index) => (
-      <li class="item">
-        <span class="marker" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-        <article class="card entry">
-          <header>
-            <h3>{item.title}</h3>
-            <p class="org">{item.org}</p>
-            <p class="period">{item.period}</p>
-          </header>
-          <ul class="points">
-            {item.highlights.map((point) => (
-              <li>
-                {/* Dibungkus <span> agar teks dan sorotan tetap satu kolom grid. */}
-                <span>
-                  <Highlight text={point} />
-                </span>
-              </li>
-            ))}
-          </ul>
-        </article>
-      </li>
+  <div class="groups">
+    {experienceGroups.map((group) => (
+      <div>
+        <h3 class="group-label">{group.label}</h3>
+        <ol class="timeline">
+          {group.items.map((item, index) => (
+            <li class="item">
+              <span class="marker" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <article class="card entry">
+                <header>
+                  <h4>{item.title}</h4>
+                  <p class="org">{item.org}</p>
+                  <p class="period">{item.period}</p>
+                </header>
+                <ul class="points">
+                  {item.highlights.map((point) => (
+                    <li>
+                      {/* Dibungkus <span> agar teks dan sorotan tetap satu kolom grid. */}
+                      <span>
+                        <Highlight text={point} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
     ))}
-  </ol>
+  </div>
 </Section>
 
 <style>
+  .groups {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .group-label {
+    display: inline-block;
+    margin-bottom: var(--space-5);
+    padding: var(--space-1) var(--space-4);
+    border: var(--line);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   .timeline {
     display: grid;
     gap: var(--space-6);
@@ -61,17 +87,23 @@ import Section from './Section.astro';
     padding: var(--space-5);
   }
 
-  h3 {
+  h4 {
     font-size: 1.25rem;
     font-weight: 900;
+    line-height: 1.25;
     text-transform: uppercase;
+    text-wrap: balance;
   }
 
   .org {
+    margin-top: var(--space-2);
+    font-size: 0.9375rem;
     font-weight: 600;
+    line-height: 1.45;
   }
 
   .period {
+    margin-top: var(--space-1);
     color: var(--muted);
     font-size: 0.875rem;
   }

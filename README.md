@@ -29,11 +29,11 @@ npm run check
 
 ## Mengisi konten
 
-Semua teks ada di `src/data/profile.ts`. Teks berawalan `[Isi]` masih placeholder.
-Nama perusahaan, teknologi, tahun, email, dan tautan LinkedIn juga masih contoh.
+Semua teks ada di `src/data/profile.ts`.
 
 | Keperluan | Caranya |
 | --- | --- |
+| Email | Isi `profile.email`. Kosong berarti tombol email tidak tampil |
 | Foto | Taruh di `public/`, lalu isi `profile.photo`, mis. `'/foto.jpg'` (rasio 4:5) |
 | CV | Taruh di `public/`, lalu isi `profile.cv`, mis. `'/cv.pdf'` |
 | Gambar proyek | Taruh di `public/`, lalu isi `image` pada proyek (rasio 16:9) |
